@@ -6,7 +6,7 @@ All projects are built using PIC, Arduino, and Proteus.
 
 ## 📂 Projects List
 
-### 1. [Smart Proximity Alarm System](./Proximity-Alarm)
+### 1. [Smart Proximity Alarm System](./PIC-Proximity-Alarm)
 Parking sensor with PIC16F627A + SRF04. 
 Alarm speed increases as object gets closer < 30cm.
 
