@@ -1,75 +1,81 @@
 # Arduino Web Server via Laptop Hotspot 📱
 ### Control Arduino from your REAL Phone without Internet using Proteus
 
-This project shows how to test an Arduino + ENC28J60 Web Server on your phone using a Windows Hotspot. No Router needed.
+##This project runs a web server on Arduino UNO with ENC28J60 Ethernet module. 
+You can access the web page from your phone by connecting to a Hotspot created from your PC.
 
-### 1. Hardware Used
-- Arduino Uno / ATmega328P
-- ENC28J60 Ethernet Module
-- 3 LEDs + 220 Ohm Resistors
-- LM35 Temperature Sensor
+###1. Hardware Requirements
+- **Arduino UNO**
+- **ENC28J60 Ethernet Module**
+- **LM35 Temperature Sensor**
+- **3x LEDs + 220Ω Resistors**
+- **Android Phone**
 
-### 2. Circuit Connections
-| ENC28J60 | Arduino |
+###2. Wiring Diagram
+ENC28J60 to Arduino UNO
+| ENC28J60 Pin | Arduino UNO Pin |
 | --- | --- |
-| VCC | 5V |
-| GND | GND |
 | SCK | D13 |
-| SO | D12 |
-| SI | D11 |
+| SO / MISO | D12 |
+| SI / MOSI | D11 |
 | CS | D10 |
-| LED1 | D5 |
-| LED2 | D6 |
-| LED3 | D7 |
-| LM35 OUT | A0 |
+| VCC | 3.3V |
+| GND | GND |
 
-### 3. Setup Steps - VERY IMPORTANT
+**Other Components**
+- **LM35 VOUT** -> `A0`
+- **LED1** -> `D7` with 220Ω
+- **LED2** -> `D6` with 220Ω
+- **LED3** -> `D5` with 220Ω
 
-#### Step 1: Create Windows Hotspot with CMD as Admin
-1.  Open CMD as Administrator
-2.  Run: `netsh wlan set hostednetwork mode=allow ssid=ArduinoIoT key=12345678`
-3.  Run: `netsh wlan start hostednetwork`
-4.  You will see "Hosted network started"
+###3. Setup Steps
 
-#### Step 2: Connect Phone to Hotspot
-Connect your phone to WiFi `ArduinoIoT` password `12345678`
+####Step 1: Start the Hotspot
+1.  Right-click `Run_Hotspot.bat` and select `Run as Administrator`.
+2.  The script will list all network adapters on your PC.
+3.  Find the adapter name: `Microsoft Hosted Network Virtual Adapter` or `Local Area Connection* X`
+4.  **IMPORTANT: Find the Adapter Number**  
+    The script starts counting from `0`. 
+    Example output:
+[0] Ethernet
+    [1] Wi-Fi  
+    [2] Local Area Connection* 12  <- This is the Hotspot Adapter
+    Copy the number of the Hotspot adapter. In this example it is `2`. 
+5.  Copy the `IPv4 Address` of that adapter. This will be your `Gateway`.  
+    Example: If IPv4 = `192.168.137.1` then Gateway = `192.168.137.1`
 
-#### Step 3: Get Hotspot Adapter IP
-1.  Run: `ipconfig /all`
-2.  Find "Microsoft Hosted Network Virtual Adapter"
-3.  Copy "IPv4 Address". Example: `192.168.137.1`
-4.  This is your Gateway IP
+####Step 2: Edit Arduino Code `Server.ino`
+Open `Server.ino` in Arduino IDE and change the network settings:
+```cpp
+byte ip[]      = {192, 168, 137, 100}; // Give Arduino a static IP. Only change last number
+byte gateway[] = {192, 168, 137, 1};   // This must be the same as PC Hotspot IPv4 from Step 1
+byte subnet[]  = {255, 255, 255, 0};
+*Note*: The Arduino IP must be in the same network as the Gateway, but with a different last number.  
+Example: Gateway `192.168.137.1` -> Arduino `192.168.137.100`
 
-#### Step 4: Setup Proteus
-1.  Open Circuit in Proteus
-2.  Double click Arduino -> Set Clock to 16MHz
-3.  Double click ENC28J60 -> Set IP: `192.168.137.100`
-4.  Set Gateway: `192.168.137.1` from Step 3
-5.  Set Subnet: `255.255.255.0`
+Compile and Upload the code to Arduino using Arduino IDE.
 
-#### Step 5: Upload Code
-1.  Compile the `.ino` file in Arduino IDE
-2.  Get the `.hex` file
-3.  Load the `.hex` file into Arduino in Proteus
-4.  Run Simulation
+####Step 3: Set Static IP on Your Phone
+Because DHCP is not running, you must set IP manually:
+1.  Connect your phone to the PC Hotspot.
+2.  Go to `WiFi Settings > Advanced > IP Settings > Static`
+3.  *IP Address*: `192.168.137.50` // Any number except 1 and 100
+4.  *Gateway*: `192.168.137.1` // Same as PC IPv4
+5.  *DNS*: `192.168.137.1`
 
-#### Step 6: Test on Phone
-Open Browser on Phone and go to: `http://192.168.137.100`
-You should see 3 buttons to control LEDs and see Temperature.
+####Step 4: Access the Web Page
+1.  Make sure Arduino and ENC28J60 are powered on.
+2.  Open browser on your phone.
+3.  Type: `http://192.168.137.100`
+4.  The web page will show LM35 temperature and LED control.
 
-### 4. Code Features
-- Toggle 3 LEDs from Web Page
-- Read Temperature from LM35
-- Mobile Responsive UI
-- Library: EtherCard
+###4. Important Notes
+- *DHCP is OFF*: All devices must use Static IP.
+- *Firewall*: Turn off Windows Firewall or allow the network as "Private".
+- *Adapter Number*: Starts counting from `0`.
 
-### 5. Notes
-1.  DHCP does NOT work with hostednetwork. You MUST use Static IPs.
-2.  If page doesn't load, disable Windows Firewall.
-3.  If you use ATmega328P, don't forget 16MHz Crystal.
-
-### Video Demo
-[Add YouTube / LinkedIn Video Link Here]
-
-### Author
-Made for learning IoT without hardware.
+###5. Troubleshooting
+**Problem**	**Solution**
+Cannot open web page	Check that PC, Arduino, and Phone are all on `192.168.137.x` network
+Arduino not responding	Check SPI wiring and CS pin = D10
+Hotspot not starting	Run `netsh wlan start hostednetwork` manually as Administrator
