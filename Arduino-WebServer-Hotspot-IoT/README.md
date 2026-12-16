@@ -1,8 +1,8 @@
-# Arduino Web Server via Laptop Hotspot ðŸ“±
+# Arduino Web Server via Laptop Hotspot 
 ### Control Arduino from your REAL Phone without Internet using Proteus
 
 This project runs a web server on an **Arduino UNO** with an **ENC28J60 Ethernet module**.  
-You can access the web page from your phone by connecting to a hotspot created from your PCâ€”without needing an internet connection.
+You can access the web page from your phone by connecting to a hotspot created from your PC ”without needing an internet connection.
 
 ---
 
@@ -29,7 +29,6 @@ You can access the web page from your phone by connecting to a hotspot created f
 | **VCC** | `3.3V` |
 | **GND** | `GND` |
 
-> **Note:** Ensure `ENC28J60` is powered with **3.3V** (not 5V) and consider logic level shifting on SPI lines when using real hardware.
 
 ### Other Components
 
@@ -57,7 +56,7 @@ You can access the web page from your phone by connecting to a hotspot created f
    ```
    Copy the number of the hotspot adapter (in this example, it is `2`).
 5. Copy the **IPv4 Address** of that adapter. This will be your **Gateway**.  
-   *Example:* If `IPv4 = 192.168.137.1`, then `Gateway = 192.168.137.1`.
+   *Example:* If `IPv4 = 192.168.137.17`, then `Gateway = 192.168.137.1`.
 
 ### Step 2: Edit Arduino Code (`Server.ino`)
 
