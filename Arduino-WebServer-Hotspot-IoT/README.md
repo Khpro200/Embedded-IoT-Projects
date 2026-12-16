@@ -69,9 +69,10 @@ You can access the web page from your phone by connecting to a hotspot created f
 Open `Server.ino` in the Arduino IDE and update the network settings:
 
 ```cpp
-byte ip[]      = {192, 168, 137, 100}; // Static IP for Arduino (change only the last octet)
-byte gateway[] = {192, 168, 137, 1};   // Must match the PC Hotspot IPv4 from Step 1
-byte subnet[]  = {255, 255, 255, 0};
+//Network sittings
+static byte mymac[] = {0xDE,0xAD,0xBE,0xEF,0xFE,0xED};
+static byte myip[]  = {169,254,132,100}; //Static IP for Arduino (change only the last octet)
+static byte gwip[]  = {169,254,132,1};   //Must match the PC Hotspot IPv4 from Step 1
 ```
 
 > **Note:** The Arduino IP must be on the same subnet as the Gateway, with a unique last number.  
