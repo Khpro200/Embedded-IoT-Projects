@@ -50,9 +50,15 @@ You can access the web page from your phone by connecting to a hotspot created f
    The script starts counting from `0`.  
    Example output:
    ```text
-   [0] Ethernet
-   [1] Wi-Fi
-   [2] Local Area Connection* 12  <- This is the Hotspot Adapter
+   Ethernet
+       -
+       -
+   Wi-Fi
+       -
+       -
+   Local Area Connection* 12  <- This is the Hotspot Adapter
+       -
+       -
    ```
    Copy the number of the hotspot adapter (in this example, it is `2`).
 5. Copy the **IPv4 Address** of that adapter. This will be your **Gateway**.  
