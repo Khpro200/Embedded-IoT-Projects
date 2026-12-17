@@ -18,7 +18,7 @@ You can access the web page from your phone by connecting to a hotspot created f
 
 ## 2. Wiring Diagram
 
-[./Image/Schematic.jpg]
+(Image/Schematic.jpg)[Schmatic]!
 
 ### ENC28J60 to Arduino UNO
 
