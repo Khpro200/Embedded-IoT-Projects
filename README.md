@@ -14,7 +14,7 @@ Alarm speed increases as object gets closer < 30cm.
 
 ---
 
-### 1. [Arduino-WebServer-Hotspot-IoT](./Arduino-WebServer-Hotspot-IoT)
+### 2. [Arduino-WebServer-Hotspot-IoT](./Arduino-WebServer-Hotspot-IoT)
 A real Web Server simulated in Proteus using Arduino + ENC28J60. Control an LED and monitor temperature (LM35) live from your phone browser, no hardware needed.
 
 **Tech**: C, Arduino, Proteus 8.13
